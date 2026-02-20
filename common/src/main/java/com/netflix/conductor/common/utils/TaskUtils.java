@@ -14,13 +14,17 @@ package com.netflix.conductor.common.utils;
 
 import com.netflix.conductor.common.config.ObjectMapperProvider;
 import com.netflix.conductor.common.metadata.workflow.WorkflowDef;
+import com.netflix.conductor.common.metadata.task.TaskDef;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import com.google.gson.Gson;
+
 public class TaskUtils {
 
     private static final ObjectMapper objectMapper;
+    private final static Gson gson = new Gson();
 
     static {
         ObjectMapperProvider provider = new ObjectMapperProvider();
@@ -44,5 +48,9 @@ public class TaskUtils {
 
     public static WorkflowDef convertToWorkflowDef(Object workflowDef) {
         return objectMapper.convertValue(workflowDef, new TypeReference<WorkflowDef>() {});
+    }
+
+    public static TaskDef covertToTaskDef(String serializedTaskDef) {
+        return gson.fromJson(serializedTaskDef, TaskDef.class);
     }
 }
