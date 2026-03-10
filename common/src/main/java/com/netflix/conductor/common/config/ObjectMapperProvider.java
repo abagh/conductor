@@ -48,6 +48,10 @@ public class ObjectMapperProvider {
         return objectMapper;
     }
 
+    public static ObjectMapper getTheObjectMapper() {
+        return objectMapper;
+    }
+    
     private static ObjectMapper _getObjectMapper() {
         final ObjectMapper objectMapper = new ObjectMapper();
         objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
