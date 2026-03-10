@@ -5,8 +5,10 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class WorkflowUtils {
+    
+    private static final ObjectMapper objectMapper = new ObjectMapper();
+    
     public static WorkflowDef convertToWorkflowDef(final Object workflowDef) {
-        final var objectMapper = new ObjectMapper();
         return objectMapper.convertValue(workflowDef, new TypeReference<WorkflowDef>() {});
     }
 }
